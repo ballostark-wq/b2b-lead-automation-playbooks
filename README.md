@@ -1,2 +1,39 @@
-# b2b-lead-automation-playbooks
-Zero-key B2B lead &amp; compliance automation playbooks for n8n, Make, Clay, HubSpot &amp; MCP (ATS Hiring Signals, YC Startups, SAM.gov RFPs, FMCSA Fleets, Luma Events, Resy &amp; Michelin)
+# Open B2B Deal-Flow, GovCon, Fleet & Event Lead Playbooks (n8n · Make · Clay · MCP)
+
+Production-ready automation blueprints and zero-key API connectors for high-intent B2B outbound, technical recruiting, GovCon capture, freight brokerage, and hospitality intelligence—powered by lightweight 256MB HTTP engines (`$0.00` for filtered-out rows) and autonomous MCP endpoints.
+
+## Verified B2B Lead & Intelligence Scrapers (Apify Store — Limited Permissions & MCP Ready)
+
+| Vertical & Buyer Use Case | Live Actor & Direct Public Example Tasks | Pay-Per-Event Price |
+| :--- | :--- | :--- |
+| **Greenhouse, Lever (US/EU) & Ashby Hiring Signals**<br>Auto-detect ATS from domains, `$150k+` salaries, equity & GTM/AI signals | [**Greenhouse, Lever & Ashby Jobs & Signals Scraper**](https://apify.com/bifrost-data/greenhouse-lever-ashby-hiring-signals-scraper)<br>• [AI & SaaS Engineers With $150k+ Salaries](https://apify.com/bifrost-data/greenhouse-lever-ashby-hiring-signals-scraper/examples/ai-saas-startups-engineering-jobs-with-salaries)<br>• [B2B Companies Hiring AE & RevOps](https://apify.com/bifrost-data/greenhouse-lever-ashby-hiring-signals-scraper/examples/b2b-companies-hiring-founding-ae-and-sales-leaders)<br>• [Remote Product, Design & Data (Last 7d)](https://apify.com/bifrost-data/greenhouse-lever-ashby-hiring-signals-scraper/examples/remote-product-and-design-jobs-last-7-days) | **`$1.80 / 1,000`** |
+| **Y Combinator Startups, Founders & Open Jobs**<br>SDR outbound, technical recruiting, VC deal-flow (`W26`/`F25`/`S25`/`W25`) | [**YC Startups, Founders & Hiring Scraper**](https://apify.com/bifrost-data/ycombinator-startups-founders-hiring-scraper)<br>• [Hiring YC AI & B2B Startups](https://apify.com/bifrost-data/ycombinator-startups-founders-hiring-scraper/examples/actively-hiring-yc-ai-b2b-startups-with-founders)<br>• [YC Fintech & Healthcare Scaleups (10–250)](https://apify.com/bifrost-data/ycombinator-startups-founders-hiring-scraper/examples/yc-fintech-healthcare-saas-outbound-sales-leads)<br>• [YC Engineering & Product Jobs (Salary & Equity)](https://apify.com/bifrost-data/ycombinator-startups-founders-hiring-scraper/examples/yc-engineering-product-startup-jobs-salary-equity) | **`$2.80 / 1,000`**<br>*(72% below $10/1k)* |
+| **SAM.gov Federal Contracts, RFPs & Awards**<br>No Login.gov / 90-day API key; `.gov`/`.mil` Contracting Officer emails | [**SAM.gov Federal Contracts & Contacts Scraper**](https://apify.com/bifrost-data/samgov-federal-contracts-leads-scraper)<br>• [Federal IT & Cybersecurity RFPs](https://apify.com/bifrost-data/samgov-federal-contracts-leads-scraper/examples/find-federal-it-cybersecurity-rfps-with-contacts)<br>• [Small Business, 8(a) & SDVOSB Set-Asides](https://apify.com/bifrost-data/samgov-federal-contracts-leads-scraper/examples/monitor-small-business-8a-sdvosb-set-aside-bids)<br>• [Contract Awards & Subcontracting UEIs](https://apify.com/bifrost-data/samgov-federal-contracts-leads-scraper/examples/track-federal-contract-awards-and-sole-source-ja) | **`$2.00 / 1,000`** |
+| **FMCSA New Motor Carriers & Trucking Fleets**<br>Day-1 USDOT/MC census + BIPD insurance + E.164 officer phones & emails | [**FMCSA Trucking & New Authority Lead Scraper**](https://apify.com/bifrost-data/fmcsa-trucking-carrier-leads-scraper)<br>• [New For-Hire Trucking Carriers (7-Day Feed)](https://apify.com/bifrost-data/fmcsa-trucking-carrier-leads-scraper/examples/daily-new-usdot-for-hire-trucking-leads-with-email)<br>• [Active Refrigerated & Produce Fleets (5–100)](https://apify.com/bifrost-data/fmcsa-trucking-carrier-leads-scraper/examples/refrigerated-reefer-produce-fleet-capacity-leads)<br>• [TX, CA & FL Owner-Operators (1–3 Trucks)](https://apify.com/bifrost-data/fmcsa-trucking-carrier-leads-scraper/examples/texas-california-florida-owner-operator-dispatch-leads) | **`$2.60 / 1,000`**<br>*(48% below $5/1k)* |
+| **Luma (`luma.com`) Tech Events & Organizers**<br>87+ hub coordinates, capacity/sold-out flags & host LinkedIn/X links | [**Luma Events, Hosts & Organizers Lead Scraper**](https://apify.com/bifrost-data/luma-events-organizers-leads-scraper)<br>• [SF & NYC AI / Tech Events & Hosts](https://apify.com/bifrost-data/luma-events-organizers-leads-scraper/examples/san-francisco-nyc-ai-tech-events-and-host-leads)<br>• [London, Berlin & Singapore Sponsorships](https://apify.com/bifrost-data/luma-events-organizers-leads-scraper/examples/london-berlin-singapore-startup-popup-sponsorship-leads)<br>• [Paid & VIP Approval-Gated Executive Events](https://apify.com/bifrost-data/luma-events-organizers-leads-scraper/examples/high-demand-paid-and-approval-gated-vip-luma-events) | **`$2.00 / 1,000`** |
+| **Resy & MICHELIN Dining Availability & Tech Stack**<br>100% read-only open table slots, 30d scarcity & widget fingerprinting | [**Resy & MICHELIN Availability & Lead Scraper**](https://apify.com/bifrost-data/resy-michelin-dining-availability-scraper)<br>• [NYC Prime Dinner Live Open Resy Slots](https://apify.com/bifrost-data/resy-michelin-dining-availability-scraper/examples/nyc-resy-dining-live-open-slots)<br>• [MICHELIN Booking Tech Stack & Contacts](https://apify.com/bifrost-data/resy-michelin-dining-availability-scraper/examples/michelin-booking-widget-b2b-leads)<br>• [SF Fine Dining & Omakase Live Slots](https://apify.com/bifrost-data/resy-michelin-dining-availability-scraper/examples/sf-omakase-fine-dining-slot-finder) | **`$3.20 / 1,000`** |
+
+### Live 25-Row Sample Previews & 2026 Outbound Stack Rate Cards (No Login)
+- [SAM.gov Federal IT & Cybersecurity RFPs Sample (25+ Rows)](https://bifrost-b2b-signals.pages.dev/datasets/samgov-federal-it-cybersecurity-rfps/)
+- [Actively Hiring YC AI & B2B Startups Sample (25+ Rows)](https://bifrost-b2b-signals.pages.dev/datasets/yc-actively-hiring-ai-b2b-startups/)
+- [FMCSA Newly Registered For-Hire Carriers Sample (25+ Rows)](https://bifrost-b2b-signals.pages.dev/datasets/fmcsa-new-for-hire-trucking-carriers/)
+- [SF & NYC AI / Tech Luma Events & Organizers Sample (25+ Rows)](https://bifrost-b2b-signals.pages.dev/datasets/luma-sf-nyc-ai-tech-event-organizers/)
+- [MICHELIN & Read-Only Resy Booking Tech Stack Sample (25+ Rows)](https://bifrost-b2b-signals.pages.dev/datasets/michelin-restaurants-booking-widget-leads/)
+- [2026 Compliant Voice AI & Cold Email Stack Benchmarks (80 Verified Rows)](https://bifrost-b2b-signals.pages.dev/ai-agents/)
+
+## Included Automation Blueprints
+
+- **`workflows/n8n-daily-b2b-leads-workflow.json`**: Ready-to-import [n8n](https://n8n.io/workflows/6307-google-maps-lead-generation-with-apify-and-email-extraction-for-airtable/) workflow triggering weekday 08:00 lead collection and forwarding verified decision-maker contacts into Clay, HubSpot, Google Sheets, or Slack.
+- **`workflows/MAKE_SCENARIO_BLUEPRINT.md`**: 4-module [Make.com](https://use-apify.com/blog/make-com-templates-best-scenarios) scenario setup guide for automated CRM upserts.
+
+## One-Line HTTP / cURL Quickstart
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/bifrost-data~ycombinator-startups-founders-hiring-scraper/run-sync-get-dataset-items?token=$APIFY_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"batches":["W26","F25","S25","W25"],"statuses":["Active"],"hiring_only":true,"enrich_founders_and_jobs":true,"require_founder_linkedin":true,"max_items":80}'
+```
+
+## Pre-Outreach Compliance & Financial Enrichment (Remote MCP + x402)
+
+Screen exported counterparties against **US Treasury OFAC SDN**, verify **GLEIF LEI parent hierarchies**, check **MX/SPF/DMARC domain deliverability**, or pull **US SEC EDGAR XBRL & Korea Customs HBM/Transformer export series** via [**Bifrost K-Finance & Sanctions MCP**](https://github.com/ballostark-wq/bifrost-kfinance-mcp) (`0/100` risk on [OX.Radar](https://www.ox.security/ox-radar/mcp/io-github-ballostark-wq-bifrost-kfinance-mcp/), live on [Superstables](https://www.superstables.com/s/bifrost-x402-production.up.railway.app)).
