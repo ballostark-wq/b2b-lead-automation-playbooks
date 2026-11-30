@@ -1,0 +1,127 @@
+{
+  "name": "Daily High-Intent B2B Leads (YC Startups / SAM.gov / FMCSA) via Apify to CRM & Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "schedule-weekday-8am",
+      "name": "Weekday 08:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/bifrost-data~ycombinator-startups-founders-hiring-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"batches\": [\"W26\", \"F25\", \"S25\", \"W25\"],\n  \"statuses\": [\"Active\"],\n  \"hiring_only\": true,\n  \"enrich_founders_and_jobs\": true,\n  \"require_founder_linkedin\": true,\n  \"max_items\": 80\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "apify-b2b-lead-extractor",
+      "name": "Fetch Verified B2B Leads (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.primary_founder_linkedin || $json.primary_contact_email || $json.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-verified-decision-makers",
+      "name": "Keep Decision-Maker Contacts Only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CRM_OR_CLAY_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "push-to-clay-hubspot",
+      "name": "Forward Lead to Clay / HubSpot Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Weekday 08:00 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Verified B2B Leads (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Verified B2B Leads (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Keep Decision-Maker Contacts Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Decision-Maker Contacts Only": {
+      "main": [
+        [
+          {
+            "node": "Forward Lead to Clay / HubSpot Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
