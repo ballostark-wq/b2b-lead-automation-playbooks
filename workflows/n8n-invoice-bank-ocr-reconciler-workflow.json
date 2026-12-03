@@ -1,0 +1,146 @@
+{
+  "name": "Automated Invoice & Bank Statement OCR + ERP 3-Way Reconciliation (Apify ACT-028 to ERP / Slack)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ap-invoice-reconcile",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-invoice-intake",
+      "name": "Incoming Invoice / Bank Statement Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/bifrost-data~invoice-bank-statement-ocr-erp-reconciler/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"erp_target\": \"netsuite\",\n  \"enable_ocr\": true,\n  \"reconcile_tolerance_usd\": 0.05,\n  \"documents\": {{ JSON.stringify($json.documents || []) }}\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "apify-ocr-reconciler",
+      "name": "Run Invoice & Bank OCR Reconciler (ACT-028)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.reconciliation_status }}",
+              "rightValue": "MATCHED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "route-match-vs-exception",
+      "name": "Matched vs Exception Router",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ERP_POST_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "push-erp-matched",
+      "name": "Post Matched Entry to ERP / Sheets",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.FINANCE_EXCEPTION_SLACK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: 'AP Reconciliation Exception: ' + ($json.invoice_number || 'N/A') + ' | Delta: ' + ($json.discrepancy_amount || 0) }) }}"
+      },
+      "id": "alert-ap-exception",
+      "name": "Alert Finance Team on Discrepancy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Incoming Invoice / Bank Statement Webhook": {
+      "main": [
+        [
+          {
+            "node": "Run Invoice & Bank OCR Reconciler (ACT-028)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Invoice & Bank OCR Reconciler (ACT-028)": {
+      "main": [
+        [
+          {
+            "node": "Matched vs Exception Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Matched vs Exception Router": {
+      "main": [
+        [
+          {
+            "node": "Post Matched Entry to ERP / Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert Finance Team on Discrepancy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
