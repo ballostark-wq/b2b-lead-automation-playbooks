@@ -1,0 +1,127 @@
+{
+  "name": "Weekly 7-ATS Hiring Signals (Greenhouse/Lever/Ashby/SmartRecruiters/Workable/Recruitee/Rippling) to Clay & Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "schedule-monday-8am",
+      "name": "Monday 08:00 Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/bifrost-data~greenhouse-lever-ashby-hiring-signals-scraper/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"company_domains\": [\"stripe.com\", \"anthropic.com\", \"linear.app\", \"ramp.com\", \"vercel.com\"],\n  \"posted_within_days\": 7,\n  \"min_salary_usd\": 140000,\n  \"max_items\": 500\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "apify-7ats-scraper",
+      "name": "Fetch 7-ATS Hiring Signals ($1/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.job_url || $json.apply_url }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "filter-valid-jobs",
+      "name": "Keep Verified Active Roles",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CLAY_OR_SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "push-hiring-signal",
+      "name": "Forward Hiring Signal to Clay / HubSpot / Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Monday 08:00 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch 7-ATS Hiring Signals ($1/1k)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch 7-ATS Hiring Signals ($1/1k)": {
+      "main": [
+        [
+          {
+            "node": "Keep Verified Active Roles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Verified Active Roles": {
+      "main": [
+        [
+          {
+            "node": "Forward Hiring Signal to Clay / HubSpot / Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
