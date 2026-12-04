@@ -1,5 +1,5 @@
 {
-  "name": "Automated Invoice & Bank Statement OCR + ERP 3-Way Reconciliation (Apify ACT-028 to ERP / Slack)",
+  "name": "Automated Invoice, Receipt & Bank Statement OCR + Math Guard to QuickBooks / Xero / Peppol & Slack (Apify ACT-028)",
   "nodes": [
     {
       "parameters": {
@@ -19,18 +19,18 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.apify.com/v2/acts/bifrost-data~invoice-bank-statement-ocr-erp-reconciler/run-sync-get-dataset-items",
+        "url": "https://bifrost-data--invoice-bank-statement-ocr-erp-reconciler.apify.actor/reconcile",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"erp_target\": \"netsuite\",\n  \"enable_ocr\": true,\n  \"reconcile_tolerance_usd\": 0.05,\n  \"documents\": {{ JSON.stringify($json.documents || []) }}\n}",
+        "jsonBody": "={\n  \"documents\": {{ JSON.stringify($json.documents || [{\n    \"fileUrl\": $json.fileUrl,\n    \"fileName\": $json.fileName,\n    \"base64Data\": $json.base64Data,\n    \"pdfPassword\": $json.pdfPassword || null,\n    \"documentTypeHint\": $json.documentTypeHint || \"auto\"\n  }]) }},\n  \"exportFormats\": {{ JSON.stringify($json.exportFormats || [\"json\", \"quickbooks_csv\", \"xero_csv\", \"peppol_ubl_xml\", \"facturx_cii_xml\", \"ariba_cxml\"]) }},\n  \"strictMathReconciliation\": true,\n  \"dedupeBySha256\": true,\n  \"quickbooksCsvColumns\": \"4_column\",\n  \"includeInlineExports\": true\n}",
         "options": {
-          "timeout": 180000
+          "timeout": 120000
         }
       },
       "id": "apify-ocr-reconciler",
-      "name": "Run Invoice & Bank OCR Reconciler (ACT-028)",
+      "name": "Bifrost Standby /reconcile (ACT-028)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -46,10 +46,10 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.reconciliation_status }}",
-              "rightValue": "MATCHED",
+              "leftValue": "={{ $json.records && $json.records[0] ? $json.records[0].math_reconciled : false }}",
+              "rightValue": true,
               "operator": {
-                "type": "string",
+                "type": "boolean",
                 "operation": "equals"
               }
             }
@@ -58,7 +58,7 @@
         }
       },
       "id": "route-match-vs-exception",
-      "name": "Matched vs Exception Router",
+      "name": "Decimal Math Reconciled?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
@@ -72,10 +72,10 @@
         "url": "={{ $env.ERP_POST_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($json) }}"
+        "jsonBody": "={{ JSON.stringify($json.records[0]) }}"
       },
       "id": "push-erp-matched",
-      "name": "Post Matched Entry to ERP / Sheets",
+      "name": "Post Verified CSV & Peppol/cXML to ERP",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -89,7 +89,7 @@
         "url": "={{ $env.FINANCE_EXCEPTION_SLACK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ text: 'AP Reconciliation Exception: ' + ($json.invoice_number || 'N/A') + ' | Delta: ' + ($json.discrepancy_amount || 0) }) }}"
+        "jsonBody": "={{ JSON.stringify({\n  text: 'AP Math Discrepancy Flagged: ' + ($json.records[0]?.document_number || $json.records[0]?.file_name || 'N/A')\n    + ' | Status: ' + ($json.records[0]?.reconciliation_status || 'DISCREPANCY_FLAGGED')\n    + ' | Rows: ' + JSON.stringify($json.records[0]?.discrepancy_rows || [])\n}) }}"
       },
       "id": "alert-ap-exception",
       "name": "Alert Finance Team on Discrepancy",
@@ -106,29 +106,29 @@
       "main": [
         [
           {
-            "node": "Run Invoice & Bank OCR Reconciler (ACT-028)",
+            "node": "Bifrost Standby /reconcile (ACT-028)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Invoice & Bank OCR Reconciler (ACT-028)": {
+    "Bifrost Standby /reconcile (ACT-028)": {
       "main": [
         [
           {
-            "node": "Matched vs Exception Router",
+            "node": "Decimal Math Reconciled?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Matched vs Exception Router": {
+    "Decimal Math Reconciled?": {
       "main": [
         [
           {
-            "node": "Post Matched Entry to ERP / Sheets",
+            "node": "Post Verified CSV & Peppol/cXML to ERP",
             "type": "main",
             "index": 0
           }
