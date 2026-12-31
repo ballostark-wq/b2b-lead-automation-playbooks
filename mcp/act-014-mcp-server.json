@@ -1,0 +1,36 @@
+{
+    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name":  "io.github.ballostark-wq/cxml-ariba-coupa-bridge",
+    "title":  "SAP Ariba \u0026 Coupa cXML 3-Way Match Bridge",
+    "description":  "Parse SAP Ariba \u0026 Coupa cXML PO, ASN \u0026 Invoices with Decimal 3-way match audit \u0026 CSV/XML export.",
+    "version":  "2.0.3",
+    "websiteUrl":  "https://apify.com/bifrost-data/cxml-ariba-coupa-procurement-bridge",
+    "icons":  [
+                  {
+                      "src":  "https://avatars.githubusercontent.com/u/326269912?s=256\u0026v=4",
+                      "mimeType":  "image/png",
+                      "sizes":  [
+                                    "256x256"
+                                ]
+                  }
+              ],
+    "repository":  {
+                       "url":  "https://github.com/ballostark-wq/b2b-lead-automation-playbooks",
+                       "source":  "github"
+                   },
+    "remotes":  [
+                    {
+                        "type":  "streamable-http",
+                        "url":  "https://bifrost-data--cxml-ariba-coupa-procurement-bridge.apify.actor/mcp",
+                        "headers":  [
+                                        {
+                                            "name":  "Authorization",
+                                            "description":  "Apify API token as \u0027Bearer \u003capify_api_token\u003e\u0027 (free $5/mo credit at console.apify.com/settings/integrations)",
+                                            "isRequired":  true,
+                                            "isSecret":  true,
+                                            "placeholder":  "Bearer apify_api_YOUR_TOKEN"
+                                        }
+                                    ]
+                    }
+                ]
+}
