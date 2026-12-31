@@ -21,7 +21,7 @@
     "remotes":  [
                     {
                         "type":  "streamable-http",
-                        "url":  "https://bifrost-data--fmcsa-trucking-carrier-leads-scraper.apify.actor/mcp",
+                        "url":  "https://bifrost-mcp-gateway.ballostark.workers.dev/fmcsa-motus-carrier-kyb/mcp",
                         "headers":  [
                                         {
                                             "name":  "Authorization",
