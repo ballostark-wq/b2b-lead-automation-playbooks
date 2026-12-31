@@ -21,7 +21,7 @@
     "remotes":  [
                     {
                         "type":  "streamable-http",
-                        "url":  "https://bifrost-data--cxml-ariba-coupa-procurement-bridge.apify.actor/mcp",
+                        "url":  "https://bifrost-mcp-gateway.ballostark.workers.dev/cxml-ariba-coupa-bridge/mcp",
                         "headers":  [
                                         {
                                             "name":  "Authorization",
