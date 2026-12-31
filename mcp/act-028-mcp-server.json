@@ -1,0 +1,36 @@
+{
+    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name":  "io.github.ballostark-wq/bifrost-fin-reconcile",
+    "title":  "Bifrost Invoice, Receipt \u0026 Bank Statement OCR Reconciler",
+    "description":  "Math-verified invoice, receipt \u0026 bank OCR to QuickBooks, Xero, Peppol UBL \u0026 Factur-X XML.",
+    "version":  "1.0.3",
+    "websiteUrl":  "https://apify.com/bifrost-data/invoice-bank-statement-ocr-erp-reconciler",
+    "icons":  [
+                  {
+                      "src":  "https://avatars.githubusercontent.com/u/326269912?s=256\u0026v=4",
+                      "mimeType":  "image/png",
+                      "sizes":  [
+                                    "256x256"
+                                ]
+                  }
+              ],
+    "repository":  {
+                       "url":  "https://github.com/ballostark-wq/bifrost-fin-reconcile",
+                       "source":  "github"
+                   },
+    "remotes":  [
+                    {
+                        "type":  "streamable-http",
+                        "url":  "https://bifrost-data--invoice-bank-statement-ocr-erp-reconciler.apify.actor/mcp",
+                        "headers":  [
+                                        {
+                                            "name":  "Authorization",
+                                            "description":  "Apify API token as \u0027Bearer \u003capify_api_token\u003e\u0027 (free $5/mo credit at console.apify.com/settings/integrations)",
+                                            "isRequired":  true,
+                                            "isSecret":  true,
+                                            "placeholder":  "Bearer apify_api_YOUR_TOKEN"
+                                        }
+                                    ]
+                    }
+                ]
+}
