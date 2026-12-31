@@ -21,7 +21,7 @@
     "remotes":  [
                     {
                         "type":  "streamable-http",
-                        "url":  "https://bifrost-data--invoice-bank-statement-ocr-erp-reconciler.apify.actor/mcp",
+                        "url":  "https://bifrost-mcp-gateway.ballostark.workers.dev/bifrost-fin-reconcile/mcp",
                         "headers":  [
                                         {
                                             "name":  "Authorization",
