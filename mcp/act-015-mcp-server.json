@@ -1,0 +1,36 @@
+{
+    "$schema":  "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name":  "io.github.ballostark-wq/swift-mt103-cbpr-bridge",
+    "title":  "SWIFT MT103 \u0026 PDF Advice to ISO 20022 CBPR+ Bridge",
+    "description":  "Convert SWIFT MT103 wires \u0026 bank PDFs into validated ISO 20022 CBPR+ pacs.008 XML \u0026 JSON.",
+    "version":  "2.0.3",
+    "websiteUrl":  "https://apify.com/bifrost-data/swift-mt103-cbpr-pacs008-wire-bridge",
+    "icons":  [
+                  {
+                      "src":  "https://avatars.githubusercontent.com/u/326269912?s=256\u0026v=4",
+                      "mimeType":  "image/png",
+                      "sizes":  [
+                                    "256x256"
+                                ]
+                  }
+              ],
+    "repository":  {
+                       "url":  "https://github.com/ballostark-wq/b2b-lead-automation-playbooks",
+                       "source":  "github"
+                   },
+    "remotes":  [
+                    {
+                        "type":  "streamable-http",
+                        "url":  "https://bifrost-data--swift-mt103-cbpr-pacs008-wire-bridge.apify.actor/mcp",
+                        "headers":  [
+                                        {
+                                            "name":  "Authorization",
+                                            "description":  "Apify API token as \u0027Bearer \u003capify_api_token\u003e\u0027 (free $5/mo credit at console.apify.com/settings/integrations)",
+                                            "isRequired":  true,
+                                            "isSecret":  true,
+                                            "placeholder":  "Bearer apify_api_YOUR_TOKEN"
+                                        }
+                                    ]
+                    }
+                ]
+}
